@@ -1,18 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- SPDX-License-Identifier: MIT -->
+  <!-- Run "python3 -m http.server 8753 --bind 0.0.0.0" to start the server to access from local network -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An unofficial subscriber counter simulator for demos, recordings, and front-end practice. All subscriber counts are simulated.">
-  <title>Demo Channel — Subscriber counter simulator</title>
-  <link rel="icon" type="image/svg+xml" href="img/demo-avatar.svg">
+  <title>Rihana Nysa — Live subscriber count</title>
   <style>
-    :root {
-      --live-color: #2fa5cb;
-      --digit-slide-duration: 2400ms;
-    }
-
     @font-face {
       font-family: Roboto;
       font-style: normal;
@@ -154,7 +147,7 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      color: var(--live-color);
+      color: #2fa5cb;
       flex: 0 0 auto;
     }
 
@@ -259,11 +252,11 @@
     }
 
     .digit-in {
-      animation: digit-in var(--digit-slide-duration) cubic-bezier(0.4, 0, 0.2, 1) both;
+      animation: digit-in 2400ms cubic-bezier(0.4, 0, 0.2, 1) both;
     }
 
     .digit-out {
-      animation: digit-out var(--digit-slide-duration) cubic-bezier(0.4, 0, 0.2, 1) both;
+      animation: digit-out 2400ms cubic-bezier(0.4, 0, 0.2, 1) both;
     }
 
     @keyframes digit-in {
@@ -383,16 +376,16 @@
       <span class="status-text">Updating<br>live</span>
     </div>
     <svg class="logo" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true">
-      <rect x="1" y="3" width="15" height="12" rx="3" fill="currentColor"/>
-      <path d="m18 6 5-3v12l-5-3Z" fill="currentColor"/>
+      <path d="M23.5 3.1A3 3 0 0 0 21.4.9C19.6.4 12 .4 12 .4S4.4.4 2.6.9A3 3 0 0 0 .5 3.1C0 5 0 9 0 9s0 4 .5 5.9a3 3 0 0 0 2.1 2.2c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.2C24 13 24 9 24 9s0-4-.5-5.9Z" fill="#0f0f0f"/>
+      <path d="m9.5 5.2 6.3 3.8-6.3 3.8Z" fill="#fff"/>
     </svg>
   </div>
 
   <main>
     <div class="avatar-wrap">
-      <img class="avatar" src="img/demo-avatar.svg" alt="Demo Channel" width="80" height="80">
+      <img class="avatar" src="img/channel_profile.jpg" alt="Rihana Nysa">
     </div>
-    <h1 class="name">Demo Channel</h1>
+    <h1 class="name">Rihana Nysa</h1>
     <div class="count-wrap">
       <div id="count" class="count" aria-hidden="true">9,980</div>
       <span id="count-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true">9,980 subscribers</span>
@@ -403,7 +396,7 @@
   <footer class="growth">
     <div>
       <div class="growth-title">Channel growth</div>
-      <div class="growth-sub">Simulation · Not live data</div>
+      <div class="growth-sub">Total subscribers</div>
     </div>
     <div class="chevron" aria-hidden="true">
       <svg width="14" height="8" viewBox="0 0 10 6">
@@ -413,10 +406,10 @@
   </footer>
 
   <script>
-    // Demo settings. Counts are simulated locally; no YouTube API is used.
-    const START_COUNT = 9980;
+    // Change this to set the number the counter begins at.
+    const START_COUNT = 9995;
     const MIN_DELAY_MS = 6000;
-    const MAX_DELAY_MS = 15000;
+    const MAX_DELAY_MS = 10000;
     const MILESTONE = 9999;
     const PAUSE_MS = 6000;
 
