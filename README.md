@@ -25,14 +25,14 @@ there are no analytics, cookies, or external API requests.
 
 ## Counter behavior
 
-The default count starts at **9,980** and changes by one at random intervals
-between **6 and 15 seconds**. On its first visit to 9,999, it decreases twice:
+The default count starts at **99,950** and changes by one at random intervals
+between **2 and 10 seconds**. On its first visit to 99,999, it decreases twice:
 
 ```text
-9,998 → 9,999 → 9,998 → 9,997 → 9,998 → 9,999 → [6-second hold] → 10,000 → …
+99,950 → … → 99,999 → 99,998 → 99,997 → 99,998 → 99,999 → [6-second hold] → 100,000 → …
 ```
 
-The dip and hold happen once per page load. After the second visit to 9,999,
+The dip and hold happen once per page load. After the second visit to 99,999,
 the next update is scheduled for six seconds later, then normal growth resumes.
 Reloading starts the sequence over; the count is not saved.
 
@@ -52,10 +52,10 @@ Edit the constants near the bottom of `index.html`:
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `START_COUNT` | `9980` | Count shown after loading the page |
-| `MIN_DELAY_MS` | `6000` | Shortest regular interval, in milliseconds |
-| `MAX_DELAY_MS` | `15000` | Longest regular interval, in milliseconds |
-| `MILESTONE` | `9999` | Count that triggers the two decreases and later hold |
+| `START_COUNT` | `99950` | Count shown after loading the page |
+| `MIN_DELAY_MS` | `2000` | Shortest regular interval, in milliseconds |
+| `MAX_DELAY_MS` | `10000` | Longest regular interval, in milliseconds |
+| `MILESTONE` | `99999` | Count that triggers the two decreases and later hold |
 | `PAUSE_MS` | `6000` | Interval before leaving the milestone on its second visit |
 
 To use updates every 3–5 seconds, set `MIN_DELAY_MS` to `3000` and
@@ -115,7 +115,7 @@ THIRD_PARTY_NOTICES.md      Font attribution and branding notes
 Issues and pull requests are welcome. Keep the page buildless and avoid adding
 dependencies for changes that plain HTML, CSS, and JavaScript can handle.
 Include a screenshot for visual changes and describe how behavior changes were
-checked. To check the milestone sequence quickly, temporarily start at `9998`,
+checked. To check the milestone sequence quickly, temporarily start at `99998`,
 then restore the default before submitting. Check both desktop and mobile
 layouts and respect reduced-motion preferences.
 
